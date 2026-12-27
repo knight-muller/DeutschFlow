@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1116" />
+  <meta name="apple-mobile-web-app-title" content="DeutschFlow" />
+  <meta name="description" content="DeutschFlow - 在情景对话里听懂并用出德语" />
+  <title>DeutschFlow · 场景德语</title>
+  <link rel="manifest" href="deutschflow.webmanifest" />
+  <link rel="apple-touch-icon" href="web-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="vocabulary.css" />
+  <link rel="stylesheet" href="situation.css" />
+  <link rel="stylesheet" href="vorkurs.css" />
+  <link rel="stylesheet" href="football-commentary.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">DEUTSCHFLOW</div>
+        <h1 id="pageTitle">学习</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="plan-button" id="studyPlanBtn" hidden>调整计划</button>
+        <button class="icon-btn" id="themeBtn" aria-label="切换主题" title="切换主题">☾</button>
+      </div>
+    </header>
+
+    <main id="app" class="content"></main>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <button class="nav-item active" data-view="learn"><span aria-hidden="true">◈</span><small>学习</small></button>
+      <button class="nav-item" data-view="grammar"><span aria-hidden="true">▤</span><small>语法</small></button>
+      <button class="nav-item" data-view="roleplay"><span aria-hidden="true">◌</span><small>对话</small></button>
+      <button class="nav-item" data-view="tools"><span aria-hidden="true">♫</span><small>随身听</small></button>
+      <button class="nav-item" data-view="profile"><span aria-hidden="true">◎</span><small>我的</small></button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="a2-data.js"></script>
+  <script src="advanced-data.js"></script>
+  <script src="vocabulary-extra-data.js"></script>
+  <script src="word-study-data.js"></script>
+  <script src="situation-data.js"></script>
+  <script src="situation-extra-data.js"></script>
+  <script src="vorkurs-data.js"></script>
+  <script src="grammar-data.js"></script>
+  <script src="daily-extra-data.js"></script>
+  <script src="sentence-guide.js"></script>
+  <script src="roleplay-data.js"></script>
+  <script src="roleplay-extra-data.js"></script>
+  <script src="speech-manifest.js"></script>
+  <script src="partner-speech-manifest.js"></script>
+  <script src="roleplay-practice-manifest.js"></script>
+  <script src="football-commentary-data.js"></script>
+  <script src="football-commentary-manifest.js"></script>
+  <script src="coach-data.js"></script>
+  <script src="coach.js"></script>
+  <script src="pronunciation-data.js"></script>
+  <script src="pronunciation-manifest.js"></script>
+  <script src="pronunciation.js"></script>
+  <script src="study-tools.js"></script>
+  <script src="vocabulary.js"></script>
+  <script src="word-practice.js"></script>
+  <script src="situation.js"></script>
+  <script src="vorkurs.js"></script>
+  <script src="football-commentary.js"></script>
+  <script src="books-data.js"></script>
+  <script src="books.js"></script>
+  <script src="updates.js"></script>
+  <script src="app.js"></script>
+  <script src="web-app.js"></script>
+</body>
+</html>

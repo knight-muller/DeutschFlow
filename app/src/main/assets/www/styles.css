@@ -1,0 +1,511 @@
+:root {
+  --bg: #0d1015;
+  --panel: rgba(18, 28, 40, .72);
+  --panel-2: rgba(38, 53, 68, .68);
+  --text: #f5f7fb;
+  --muted: #9aa4b2;
+  --line: rgba(255,255,255,.08);
+  --accent: #f0cf64;
+  --accent-2: #8dd7bf;
+  --danger: #ff8877;
+  --shadow: 0 20px 50px rgba(0,0,0,.30);
+}
+
+:root.light {
+  --bg: #f6f4ef;
+  --panel: rgba(255, 255, 255, .76);
+  --panel-2: rgba(244, 247, 246, .75);
+  --text: #171a1f;
+  --muted: #707985;
+  --line: rgba(0,0,0,.08);
+  --accent: #d9a91e;
+  --accent-2: #398f76;
+  --danger: #d55443;
+  --shadow: 0 18px 40px rgba(30,33,40,.10);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at 18% 12%, rgba(66, 108, 111, .45), transparent 45%), radial-gradient(ellipse at 85% 55%, rgba(104, 81, 124, .35), transparent 50%), linear-gradient(155deg, #0c1723 2%, #192c38 47%, #122131 100%); }
+:root.light body::before { background: radial-gradient(ellipse at 15% 12%, rgba(157, 206, 196, .55), transparent 45%), radial-gradient(ellipse at 90% 68%, rgba(190, 179, 223, .48), transparent 52%), linear-gradient(150deg, #e8f0ec, #f7f2e8 55%, #e4e9f1); }
+body { -webkit-tap-highlight-color: transparent; }
+button, input, select { font: inherit; }
+button { color: inherit; }
+
+.app-shell { width: min(100%, 560px); min-height: 100vh; margin: 0 auto; padding-bottom: 92px; }
+.hero, .card, .setting-card, .word-row, .pronunciation-detail, .roleplay-scene-card, .roleplay-room-head { backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 14px; background: color-mix(in srgb, var(--panel) 84%, transparent); backdrop-filter: blur(22px); border-bottom: 1px solid var(--line); }
+.eyebrow { letter-spacing: .18em; font-weight: 800; font-size: 10px; color: var(--accent); }
+h1 { margin: 5px 0 0; font-size: 25px; line-height: 1.05; }
+.icon-btn { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 15px; background: var(--panel); cursor: pointer; }
+.content { padding: 18px 18px 10px; }
+
+.hero { padding: 22px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(145deg, color-mix(in srgb, var(--panel) 92%, var(--accent) 8%), var(--panel)); box-shadow: var(--shadow); }
+.hero h2 { margin: 0; font-size: 24px; }
+.hero-title { margin-top: 8px !important; }
+.hero p { margin: 8px 0 0; color: var(--muted); line-height: 1.6; }
+.progress-track { height: 10px; margin-top: 18px; overflow: hidden; border-radius: 999px; background: var(--panel-2); }
+.progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .35s ease; }
+
+.card, .setting-card { border: 1px solid var(--line); background: var(--panel); border-radius: 20px; padding: 17px; }
+.muted { color: var(--muted); font-size: 13px; }
+.section-title { display: flex; justify-content: space-between; align-items: center; margin: 24px 3px 10px; }
+.section-title h3 { margin: 0; font-size: 16px; }
+.section-title button { border: 0; background: transparent; color: var(--accent); cursor: pointer; font-size: 13px; }
+
+.primary-btn, .secondary-btn, .ghost-btn { border: 0; border-radius: 16px; padding: 14px 18px; font-weight: 760; cursor: pointer; transition: transform .12s ease, opacity .12s ease; }
+.primary-btn:active, .secondary-btn:active, .ghost-btn:active { transform: scale(.98); }
+.primary-btn { background: var(--accent); color: #171a1f; }
+.secondary-btn { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); }
+.ghost-btn { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+.full { width: 100%; }
+.top-gap { margin-top: 14px; }
+.primary-btn:disabled, .secondary-btn:disabled { opacity: .55; cursor: default; }
+
+.card-kicker { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .13em; }
+.pattern-card h2 { margin: 10px 0 6px; font-size: 30px; }
+.pattern-card .meaning { font-size: 17px; }
+.pattern-note { color: var(--muted); line-height: 1.65; }
+.complete-card { border-color: color-mix(in srgb, var(--accent-2) 42%, var(--line)); }
+
+.speech-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.speech-controls button { border: 1px solid var(--line); border-radius: 999px; padding: 8px 11px; background: color-mix(in srgb, var(--accent) 10%, var(--panel-2)); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; }
+.speech-controls button:active { transform: scale(.96); }
+
+.exercise-card { margin-bottom: 12px; }
+.exercise-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; font-weight: 800; }
+.exercise-title .muted { max-width: 70%; text-align: right; }
+.done-label { color: var(--accent-2); font-size: 12px; }
+.sentence-answer { width: 100%; min-height: 58px; border: 1px dashed color-mix(in srgb, var(--accent) 44%, var(--line)); border-radius: 15px; padding: 12px; background: var(--panel-2); color: var(--text); text-align: left; line-height: 1.8; }
+.sentence-answer.empty { display: grid; place-items: center; color: var(--muted); text-align: center; font-size: 12px; }
+.sentence-answer span { display: inline-block; margin: 2px; padding: 5px 8px; border-radius: 9px; background: var(--panel); cursor: pointer; }
+.sentence-answer.correct { border-style: solid; color: var(--accent); font-size: 17px; font-weight: 800; }
+.token-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.token-pool button { border: 1px solid var(--line); border-radius: 11px; padding: 9px 11px; background: var(--panel); color: var(--text); cursor: pointer; }
+.token-pool button:disabled { opacity: .28; }
+.exercise-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 9px; margin-top: 14px; }
+
+.badge { padding: 6px 10px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); }
+.meaning { font-size: 22px; font-weight: 800; }
+.example { margin-top: 20px; padding: 16px; border-radius: 18px; background: var(--panel-2); line-height: 1.65; }
+.example strong { color: var(--accent); }
+.example-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.example-head strong { flex: 1; }
+.sentence-speak-btn { flex: 0 0 auto; border: 0; background: color-mix(in srgb, var(--accent) 14%, var(--panel)); color: var(--text); border-radius: 999px; width: 38px; height: 38px; cursor: pointer; font-size: 16px; }
+.sentence-speak-btn:active { transform: scale(.95); }
+.example-zh { margin-top: 5px; color: var(--muted); font-size: 13px; }
+
+.search-box { width: 100%; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); color: var(--text); outline: none; }
+.word-list { display: grid; gap: 10px; margin-top: 14px; }
+.word-row { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 15px 16px; border: 1px solid var(--line); border-radius: 17px; background: var(--panel); }
+.word-row .de { font-size: 18px; font-weight: 800; }
+.word-row .zh { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.word-row .state { color: var(--accent); font-size: 12px; white-space: nowrap; }
+.word-row-actions { display: flex; align-items: center; gap: 10px; }
+.word-row-actions button { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel-2); cursor: pointer; }
+.library-toolbar { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 10px; }
+.library-toolbar select { min-width: 0; border: 1px solid var(--line); border-radius: 13px; padding: 10px; background: var(--panel); color: var(--text); }
+.library-toolbar button { padding: 10px 12px; font-size: 12px; }
+.word-row.expandable { flex-wrap: wrap; }
+.word-row.expandable > div:first-child { min-width: 0; flex: 1; }
+.word-expand { padding: 0; border: 0; background: transparent; color: var(--text); font-size: 17px; font-weight: 800; text-align: left; cursor: pointer; }
+.word-expand small { color: var(--accent); }
+.word-expanded { flex: 0 0 100%; display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); font-size: 12px; }
+.word-expanded label { display: grid; gap: 6px; color: var(--text); font-weight: 700; }
+.word-expanded textarea, .study-panel textarea { width: 100%; min-height: 95px; resize: vertical; padding: 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); color: var(--text); }
+.study-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0; }
+.study-tabs button { padding: 11px 3px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; }
+.study-tabs button.active { border-color: var(--accent); color: var(--accent); }
+.study-panel { min-height: 255px; padding: 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); backdrop-filter: blur(22px); }
+.study-panel h2 { margin: 9px 0; font-size: 20px; }
+.study-panel p { line-height: 1.55; }
+.study-panel .search-box { margin: 12px 0; }
+.study-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.study-actions button { padding: 11px 8px; font-size: 11px; }
+.study-feedback, .study-correct { color: var(--accent-2); font-size: 12px; }
+.study-panel .wrong { border-color: var(--danger); }
+.recording-meter { height: 6px; margin-top: 8px; overflow: hidden; border-radius: 20px; background: var(--panel-2); }
+.recording-meter span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width .18s; }
+.pronunciation-cancel { margin-top: 7px; padding: 5px 2px; border: 0; background: transparent; color: var(--danger); font-size: 11px; cursor: pointer; }
+.pronunciation-cancel[hidden] { display: none; }
+.empty-result { padding: 30px; text-align: center; }
+
+.learning-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 5px; border: 1px solid var(--line); border-radius: 17px; background: var(--panel); }
+.learning-switch button { border: 0; border-radius: 12px; padding: 11px 8px; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 800; }
+.learning-switch button.active { background: var(--panel-2); color: var(--accent); }
+.learning-switch.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pronunciation-group { display: flex; gap: 8px; margin: 15px 0 12px; }
+.pronunciation-group button { flex: 1; padding: 10px 8px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); color: var(--muted); font-size: 11px; font-weight: 750; cursor: pointer; }
+.pronunciation-group button.active { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+.pronunciation-detail { padding: 18px; border: 1px solid var(--line); border-radius: 22px; background: var(--panel); box-shadow: var(--shadow); }
+.pronunciation-heading { display: flex; align-items: center; gap: 15px; }
+.pronunciation-symbol { min-width: 72px; max-width: 115px; padding: 12px 8px; border-radius: 16px; background: color-mix(in srgb, var(--accent-2) 12%, var(--panel-2)); color: var(--accent-2); font-size: 23px; font-weight: 800; text-align: center; }
+.pronunciation-heading h2 { margin: 3px 0; font-size: 22px; }
+.pronunciation-heading small, .pronunciation-heading div > span { color: var(--muted); font-size: 11px; }
+.pronunciation-tip { display: grid; gap: 5px; margin: 16px 0; padding: 12px; border-radius: 13px; background: var(--panel-2); color: var(--text); font-size: 12px; line-height: 1.55; }
+.pronunciation-tip strong { color: var(--accent); }
+.pronunciation-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pronunciation-actions button { padding: 12px 7px; font-size: 11px; }
+.pronunciation-actions .recording { background: #e55c62; color: white; }
+.pronunciation-status { min-height: 18px; margin: 11px 0 0; color: var(--accent-2); font-size: 11px; }
+.pronunciation-note { margin: 13px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.pronunciation-result { margin-top: 13px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel-2); }
+.pronunciation-result.good { border-color: color-mix(in srgb, var(--accent-2) 45%, var(--line)); }
+.pronunciation-result.medium { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.pronunciation-result.retry { border-color: #e55c62; }
+.pronunciation-score { display: flex; align-items: baseline; gap: 8px; }
+.pronunciation-score strong { color: var(--accent); font-size: 34px; }
+.pronunciation-score span { color: var(--muted); font-size: 10px; }
+.pronunciation-result p { margin: 7px 0; font-size: 11px; line-height: 1.55; }
+.pronunciation-result button { margin-top: 5px; padding: 10px 12px; font-size: 11px; }
+.pronunciation-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.pronunciation-grid button { min-height: 62px; padding: 7px 3px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); cursor: pointer; }
+.pronunciation-grid button.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, var(--panel)); }
+.pronunciation-grid strong, .pronunciation-grid span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pronunciation-grid strong { color: var(--accent-2); font-size: 16px; }
+.pronunciation-grid span { margin-top: 4px; color: var(--muted); font-size: 9px; }
+.dialogue-list { display: grid; gap: 10px; }
+.dialogue-line { width: 92%; padding: 15px 16px; border: 1px solid var(--line); border-radius: 19px 19px 19px 7px; background: var(--panel); }
+.dialogue-line.reply { margin-left: auto; border-radius: 19px 19px 7px 19px; background: color-mix(in srgb, var(--accent-2) 7%, var(--panel)); }
+.dialogue-speaker { margin-bottom: 7px; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+.dialogue-line strong { line-height: 1.55; }
+.dialogue-line p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.library-filters { margin-top: 11px; margin-bottom: 0; }
+.word-level { display: inline-block; margin-right: 7px; padding: 3px 6px; border-radius: 7px; background: var(--panel-2); color: var(--accent); font-size: 9px; vertical-align: 2px; }
+
+.grammar-hero-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; color: var(--muted); font-size: 12px; }
+.grammar-hero-meta strong { color: var(--text); }
+.grammar-level-summary { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 12px; }
+.grammar-level-summary div { padding: 11px 5px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); text-align: center; }
+.grammar-level-summary strong, .grammar-level-summary span { display: block; }
+.grammar-level-summary strong { font-size: 12px; }
+.grammar-level-summary span { margin-top: 4px; color: var(--muted); font-size: 10px; }
+.grammar-filters { display: flex; gap: 7px; margin: 11px 0 14px; padding-bottom: 2px; overflow-x: auto; scrollbar-width: none; }
+.grammar-filters::-webkit-scrollbar { display: none; }
+.grammar-filters button { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; background: var(--panel); color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 750; }
+.grammar-filters button.active { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 14%, var(--panel)); color: var(--text); }
+.grammar-list { display: grid; gap: 10px; }
+.grammar-unit { width: 100%; border: 1px solid var(--line); border-radius: 20px; padding: 17px; background: var(--panel); color: var(--text); text-align: left; cursor: pointer; }
+.grammar-unit:active { transform: scale(.99); }
+.grammar-unit-top, .grammar-unit-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.grammar-unit h3 { margin: 13px 0 6px; font-size: 18px; }
+.grammar-unit p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.grammar-status { color: var(--accent-2); font-size: 11px; font-weight: 750; }
+.grammar-unit-foot { margin-top: 14px; color: var(--muted); font-size: 11px; }
+.grammar-unit-foot strong { color: var(--accent); }
+.grammar-back { margin: 0 0 13px; padding: 7px 2px; border: 0; background: transparent; color: var(--accent); cursor: pointer; font-weight: 750; }
+.grammar-lesson-head { margin-bottom: 12px; }
+.grammar-formula { margin-top: 12px; }
+.grammar-formula strong { display: block; margin-top: 10px; color: var(--accent); font-size: 17px; line-height: 1.6; }
+.grammar-rule-list { display: grid; gap: 9px; }
+.grammar-rule { display: grid; grid-template-columns: 34px 1fr; gap: 11px; align-items: start; padding: 14px; border: 1px solid var(--line); border-radius: 17px; background: var(--panel); }
+.grammar-rule span { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--panel-2); color: var(--accent); font-weight: 850; }
+.grammar-rule p { margin: 4px 0 0; line-height: 1.65; }
+.grammar-examples .example:first-child { margin-top: 0; }
+.grammar-warning { margin-top: 14px; padding: 15px 16px; border: 1px solid color-mix(in srgb, var(--danger) 32%, var(--line)); border-radius: 18px; background: color-mix(in srgb, var(--danger) 7%, var(--panel)); }
+.grammar-warning strong { color: var(--danger); }
+.grammar-warning p { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.grammar-questions { display: grid; gap: 12px; }
+.grammar-question { padding: 17px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
+.grammar-question.question-correct { border-color: color-mix(in srgb, var(--accent-2) 46%, var(--line)); }
+.grammar-question.question-wrong { border-color: color-mix(in srgb, var(--danger) 46%, var(--line)); }
+.grammar-question-number { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+.grammar-question h4 { margin: 9px 0 4px; font-size: 17px; line-height: 1.5; }
+.question-zh { margin: 0 0 13px; color: var(--muted); font-size: 13px; }
+.grammar-options { display: grid; gap: 8px; }
+.grammar-options button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel-2); color: var(--text); text-align: left; cursor: pointer; }
+.grammar-options button > span { flex: 0 0 auto; width: 25px; height: 25px; display: grid; place-items: center; border-radius: 8px; background: var(--panel); color: var(--muted); font-size: 11px; font-weight: 800; }
+.grammar-options button.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--panel-2)); }
+.grammar-options button.correct-option { border-color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 13%, var(--panel-2)); }
+.grammar-options button.wrong-option { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 11%, var(--panel-2)); }
+.grammar-options button:disabled { opacity: 1; cursor: default; }
+.grammar-explanation { margin-top: 12px; padding: 12px; border-radius: 13px; background: var(--panel-2); }
+.grammar-explanation strong { font-size: 13px; }
+.grammar-explanation p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.grammar-score { margin-top: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); text-align: center; }
+.grammar-score span, .grammar-score strong, .grammar-score small { display: block; }
+.grammar-score span { color: var(--muted); font-size: 12px; }
+.grammar-score strong { margin: 5px 0; color: var(--accent); font-size: 34px; }
+.grammar-score small { color: var(--muted); }
+.grammar-score.perfect { border-color: color-mix(in srgb, var(--accent-2) 45%, var(--line)); }
+
+.roleplay-hero { position: relative; display: grid; grid-template-columns: 76px 1fr; gap: 16px; padding: 21px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); border-radius: 26px; background: radial-gradient(circle at 12% 12%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 35%), linear-gradient(145deg, var(--panel), color-mix(in srgb, var(--panel) 92%, var(--accent-2) 8%)); box-shadow: var(--shadow); }
+.roleplay-hero::after { content: ''; position: absolute; right: -38px; top: -46px; width: 150px; height: 150px; border: 25px solid color-mix(in srgb, var(--accent-2) 8%, transparent); border-radius: 50%; pointer-events: none; }
+.partner-avatar { position: relative; width: 76px; height: 88px; display: grid; place-items: center; align-self: start; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--line)); border-radius: 25px 25px 18px 18px; background: linear-gradient(145deg, #f4f5f7 0 54%, #202936 54%); color: #111820; box-shadow: inset 0 -7px 0 #e4c34c; }
+.partner-avatar::before, .partner-avatar::after { content: ''; position: absolute; top: 47px; width: 8px; height: 43px; background: #f4f5f7; transform: rotate(18deg); }
+.partner-avatar::before { left: 12px; }
+.partner-avatar::after { right: 12px; }
+.partner-avatar span { position: relative; z-index: 1; margin-top: 37px; color: #151b23; font-size: 25px; font-weight: 900; }
+.partner-avatar b { position: absolute; right: 6px; bottom: 4px; z-index: 2; display: grid; place-items: center; width: 25px; height: 25px; border-radius: 9px; background: var(--accent); color: #151a1f; font-size: 10px; }
+.partner-avatar.small { width: 58px; height: 66px; border-radius: 19px 19px 14px 14px; }
+.partner-avatar.small::before, .partner-avatar.small::after { top: 36px; height: 31px; }
+.partner-avatar.small::before { left: 8px; }
+.partner-avatar.small::after { right: 8px; }
+.partner-avatar.small span { margin-top: 29px; font-size: 19px; }
+.partner-avatar.small b { width: 20px; height: 20px; font-size: 8px; }
+.roleplay-hero-copy { position: relative; z-index: 1; min-width: 0; }
+.roleplay-hero h2 { margin: 7px 0 5px; font-size: 22px; }
+.roleplay-hero p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.identity-note { position: relative; z-index: 1; grid-column: 1 / -1; display: flex; gap: 9px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 13px; background: color-mix(in srgb, var(--panel-2) 86%, transparent); color: var(--muted); font-size: 10px; line-height: 1.5; }
+.identity-note > span:first-child { color: var(--accent); font-size: 13px; }
+.roleplay-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 11px; }
+.roleplay-summary div { padding: 13px 7px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); text-align: center; }
+.roleplay-summary strong, .roleplay-summary span { display: block; }
+.roleplay-summary strong { color: var(--accent); font-size: 17px; }
+.roleplay-summary span { margin-top: 3px; color: var(--muted); font-size: 9px; }
+.roleplay-level-filters { display: flex; gap: 6px; margin-top: 14px; padding-bottom: 3px; overflow-x: auto; }
+.roleplay-level-filters button { flex: 0 0 auto; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; }
+.roleplay-level-filters button.active { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: color-mix(in srgb, var(--accent) 15%, var(--panel)); color: var(--accent); }
+.roleplay-scene-list { display: grid; gap: 10px; }
+.roleplay-scene-card { width: 100%; display: grid; grid-template-columns: 51px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 15px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); color: var(--text); text-align: left; cursor: pointer; }
+.roleplay-scene-card:active { transform: scale(.99); }
+.roleplay-scene-icon { width: 51px; height: 51px; display: grid; place-items: center; border-radius: 16px; background: color-mix(in srgb, var(--accent) 13%, var(--panel-2)); font-size: 20px; }
+.roleplay-scene-copy { min-width: 0; }
+.roleplay-scene-copy small, .roleplay-scene-copy strong, .roleplay-scene-copy > span { display: block; }
+.roleplay-scene-copy small { color: var(--accent); font-size: 9px; font-weight: 750; }
+.roleplay-scene-copy strong { margin-top: 4px; font-size: 15px; }
+.roleplay-scene-copy > span { margin-top: 4px; overflow: hidden; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.roleplay-scene-copy em { display: block; margin-top: 7px; color: var(--accent-2); font-size: 10px; font-style: normal; }
+.roleplay-scene-copy i { display: block; height: 3px; margin-top: 9px; overflow: hidden; border-radius: 99px; background: var(--panel-2); }
+.roleplay-scene-copy i b { display: block; height: 100%; border-radius: inherit; background: var(--accent-2); }
+.roleplay-scene-card > b { color: var(--accent-2); font-size: 10px; }
+.roleplay-room-head { padding: 17px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg, var(--panel), color-mix(in srgb, var(--panel) 94%, var(--accent) 6%)); }
+.roleplay-room-top { display: flex; align-items: center; gap: 13px; }
+.roleplay-room-head h2 { margin: 5px 0 6px; font-size: 19px; }
+.online-label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 10px; }
+.online-label i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 12%, transparent); }
+.roleplay-room-head > p { margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.roleplay-progress { height: 5px; margin-top: 14px; overflow: hidden; border-radius: 99px; background: var(--panel-2); }
+.roleplay-progress b { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .3s ease; }
+.roleplay-room-meta { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; color: var(--muted); font-size: 9px; }
+.roleplay-goals { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--muted); font-size: 11px; }
+.roleplay-goals summary { color: var(--text); font-weight: 750; cursor: pointer; }
+.roleplay-goals ul { margin: 11px 0 7px; padding-left: 20px; line-height: 1.7; }
+.roleplay-goals p { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--line); line-height: 1.55; }
+.roleplay-vocabulary { margin-top: 10px; padding: 13px; border: 1px solid var(--line); border-radius: 17px; background: var(--panel); }
+.roleplay-vocabulary > div:first-child { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px; }
+.roleplay-vocabulary > div:first-child strong { font-size: 12px; }
+.roleplay-vocabulary > div:first-child span { color: var(--muted); font-size: 9px; text-align: right; }
+.roleplay-word-list { display: flex; gap: 7px; padding-bottom: 3px; overflow-x: auto; }
+.roleplay-word { position: relative; flex: 0 0 auto; min-width: 82px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); text-align: left; cursor: pointer; }
+.roleplay-word.focused { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+.roleplay-word.learned { background: color-mix(in srgb, var(--accent-2) 10%, var(--panel-2)); }
+.roleplay-word strong, .roleplay-word span { display: block; white-space: nowrap; }
+.roleplay-word strong { margin-right: 20px; font-size: 11px; }
+.roleplay-word span { margin-top: 2px; color: var(--muted); font-size: 9px; }
+.roleplay-word small { position: absolute; top: 7px; right: 6px; color: var(--accent-2); font-size: 8px; }
+.chat-stream { display: flex; flex-direction: column; gap: 9px; max-height: 48vh; min-height: 230px; margin-top: 13px; padding: 4px 3px 16px; overflow-y: auto; scroll-behavior: smooth; }
+.chat-stream.complete-chat { padding-bottom: 13px; }
+.chat-message { width: 88%; padding: 13px 14px; border: 1px solid var(--line); background: var(--panel); }
+.chat-message.partner { align-self: flex-start; border-radius: 18px 18px 18px 5px; }
+.chat-message.user { align-self: flex-end; border-color: color-mix(in srgb, var(--accent-2) 26%, var(--line)); border-radius: 18px 18px 5px 18px; background: color-mix(in srgb, var(--accent-2) 9%, var(--panel)); }
+.chat-message-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; color: var(--accent); font-size: 9px; font-weight: 800; letter-spacing: .05em; }
+.chat-message-head button { width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; background: var(--panel-2); cursor: pointer; }
+.chat-message strong { font-size: 14px; line-height: 1.55; }
+.chat-message p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.chat-recording-play { margin-top: 10px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); color: var(--accent); font-size: 10px; cursor: pointer; }
+.coach-feedback { align-self: center; width: 94%; padding: 11px 12px; border: 1px dashed color-mix(in srgb, var(--accent) 38%, var(--line)); border-radius: 14px; background: color-mix(in srgb, var(--accent) 5%, var(--panel)); }
+.coach-feedback.matched { border-color: color-mix(in srgb, var(--accent-2) 44%, var(--line)); background: color-mix(in srgb, var(--accent-2) 5%, var(--panel)); }
+.coach-feedback > div { display: flex; align-items: center; gap: 6px; color: var(--accent); font-size: 10px; }
+.coach-feedback.matched > div { color: var(--accent-2); }
+.coach-feedback p { margin: 6px 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.coach-feedback button { width: 100%; padding: 8px 9px; border: 0; border-radius: 10px; background: var(--panel-2); color: var(--text); text-align: left; font-size: 10px; line-height: 1.45; cursor: pointer; }
+.reply-ideas { margin-top: 3px; }
+.reply-ideas > span { display: block; margin: 0 3px 7px; color: var(--muted); font-size: 10px; }
+.reply-ideas > div { display: flex; gap: 7px; padding-bottom: 4px; overflow-x: auto; scrollbar-width: none; }
+.reply-ideas > div::-webkit-scrollbar { display: none; }
+.reply-ideas button { flex: 0 0 auto; max-width: 84%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); color: var(--text); font-size: 10px; text-align: left; cursor: pointer; }
+.roleplay-input-dock { position: sticky; bottom: 88px; z-index: 10; margin-top: 7px; padding: 8px; border: 1px solid var(--line); border-radius: 19px; background: color-mix(in srgb, var(--panel) 94%, transparent); backdrop-filter: blur(18px); box-shadow: 0 12px 28px rgba(0,0,0,.26); }
+.turn-words { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; overflow-x: auto; }
+.turn-words > span { flex: 0 0 auto; color: var(--muted); font-size: 9px; }
+.turn-words .roleplay-word { min-width: 70px; padding: 6px 8px; }
+.turn-words .roleplay-word strong { font-size: 10px; }
+.turn-words .roleplay-word span { font-size: 8px; }
+.roleplay-input-dock .reply-ideas { margin: 0 0 7px; }
+.roleplay-composer { display: grid; grid-template-columns: 42px 1fr 42px; gap: 8px; }
+.roleplay-composer input { min-width: 0; border: 0; background: transparent; color: var(--text); outline: 0; }
+.roleplay-composer input::placeholder { color: var(--muted); }
+.mic-btn, .send-btn { width: 42px; height: 42px; border: 0; border-radius: 14px; cursor: pointer; }
+.mic-btn { background: color-mix(in srgb, var(--danger) 14%, var(--panel-2)); color: var(--danger); font-size: 15px; }
+.mic-btn.listening { animation: micPulse 1s infinite; background: var(--danger); color: #fff; }
+.send-btn { background: var(--accent); color: #171a1f; font-size: 18px; font-weight: 900; }
+.composer-note { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 3px 0; color: var(--muted); font-size: 9px; }
+.composer-note > span:first-child { min-width: 0; }
+.mic-help-actions { display: flex; flex: 0 0 auto; gap: 5px; }
+.mic-help-actions button { border: 0; padding: 3px 0 3px 7px; background: transparent; color: var(--accent); font-size: 9px; cursor: pointer; }
+.mic-help-actions button + button { border-left: 1px solid var(--line); }
+.mic-help-actions button[hidden] { display: none; }
+.recording-actions { display: flex; gap: 7px; margin-top: 7px; }
+.recording-actions button { flex: 1; border: 1px solid color-mix(in srgb, var(--accent-2) 35%, var(--line)); border-radius: 10px; padding: 8px; background: color-mix(in srgb, var(--accent-2) 10%, var(--panel-2)); color: var(--text); font-size: 10px; font-weight: 750; cursor: pointer; }
+.recording-actions button[hidden] { display: none; }
+.roleplay-practice-target { margin-bottom: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); }
+.roleplay-practice-target > label { color: var(--accent); font-size: 11px; font-weight: 800; }
+.roleplay-practice-target > label input { accent-color: var(--accent); vertical-align: middle; }
+.roleplay-practice-target > span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+.roleplay-practice-target > div { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+.roleplay-practice-target strong { flex: 1; min-width: 0; font-size: 11px; line-height: 1.45; }
+.roleplay-practice-target button { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 10px; padding: 7px; background: var(--panel-2); color: var(--accent); font-size: 10px; cursor: pointer; }
+.roleplay-voice-feedback { margin-top: 8px; padding: 11px; border: 1px solid color-mix(in srgb, var(--accent-2) 35%, var(--line)); border-radius: 12px; background: color-mix(in srgb, var(--accent-2) 8%, var(--panel)); font-size: 11px; }
+.roleplay-voice-feedback > strong { color: var(--accent-2); }
+.roleplay-voice-feedback p { margin: 6px 0; line-height: 1.5; }
+.roleplay-voice-feedback small { color: var(--muted); line-height: 1.45; }
+.voice-score { display: flex; align-items: baseline; gap: 7px; }
+.voice-score strong { color: var(--accent); font-size: 25px; }
+.voice-score span { color: var(--muted); font-size: 10px; }
+.autospeak-toggle { display: flex; align-items: center; gap: 9px; margin: 14px 3px 0; color: var(--muted); font-size: 10px; cursor: pointer; }
+.autospeak-toggle input { accent-color: var(--accent); }
+.roleplay-complete { margin-top: 10px; padding: 18px; border: 1px solid color-mix(in srgb, var(--accent-2) 38%, var(--line)); border-radius: 20px; background: color-mix(in srgb, var(--accent-2) 7%, var(--panel)); text-align: center; }
+.roleplay-complete > span { color: var(--accent-2); font-size: 11px; font-weight: 800; }
+.roleplay-complete > strong { display: block; margin-top: 7px; font-size: 17px; }
+.roleplay-complete p { margin: 6px 0 13px; color: var(--muted); font-size: 11px; }
+@keyframes micPulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 36%, transparent); } 50% { box-shadow: 0 0 0 7px transparent; } }
+
+.df-updates, .df-updates details[open] { display: grid; gap: 12px; }
+.df-updates { min-width: 0; font-size: 14px; }
+.df-updates summary { cursor: pointer; padding: 8px 0; font-weight: 700; }
+.df-updates small { display: block; line-height: 1.6; color: var(--muted); }
+.df-updates input[type=checkbox] { accent-color: var(--accent); width: 19px; height: 19px; }
+.df-updates .search-box { margin: 6px 0; }
+.df-updates [hidden], .df-notes:empty { display: none; }
+.df-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.df-notes { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 30vh; overflow: auto; line-height: 1.6; }
+.df-update-dialog { width: min(90vw, 410px); background: var(--bg); color: var(--text); padding: 22px; border-radius: 22px; border: 1px solid var(--line); }
+.df-update-dialog::backdrop { background: #0009; }
+.df-update-dialog .df-buttons { margin-top: 12px; }
+.setting-row { display: flex; justify-content: space-between; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.setting-row:last-child { border-bottom: 0; }
+.setting-row input[type="number"] { width: 84px; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); text-align: center; }
+.danger-btn { width: 100%; margin-top: 14px; padding: 13px; border: 1px solid color-mix(in srgb, var(--danger) 45%, var(--line)); color: var(--danger); background: transparent; border-radius: 15px; cursor: pointer; }
+
+.bottom-nav { position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(calc(100% - 20px), 540px); display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; padding: 8px; border: 1px solid var(--line); border-radius: 23px; background: color-mix(in srgb, var(--panel) 90%, transparent); backdrop-filter: blur(20px); box-shadow: var(--shadow); z-index: 30; }
+.nav-item { border: 0; border-radius: 16px; background: transparent; color: var(--muted); padding: 7px 2px 6px; cursor: pointer; }
+.nav-item span { display: block; font-size: 20px; line-height: 1.1; }
+.nav-item small { display: block; margin-top: 3px; font-size: 10px; }
+.nav-item.active { color: var(--text); background: var(--panel-2); }
+body { background: transparent; }
+body::before { z-index: 0; pointer-events: none; }
+.app-shell { position: relative; z-index: 1; }
+
+.toast { position: fixed; left: 50%; bottom: 105px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--text); color: var(--bg); padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; transition: .2s ease; z-index: 100; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 390px) {
+  .content { padding-left: 13px; padding-right: 13px; }
+  .topbar { padding-left: 15px; padding-right: 15px; }
+  .grammar-level-summary { grid-template-columns: repeat(3, 1fr); }
+  .bottom-nav { gap: 1px; padding-left: 5px; padding-right: 5px; }
+  .nav-item span { font-size: 18px; }
+  .nav-item small { font-size: 9px; }
+  .roleplay-hero { grid-template-columns: 64px 1fr; padding: 17px; }
+  .partner-avatar { width: 64px; height: 76px; }
+  .partner-avatar::before, .partner-avatar::after { top: 40px; height: 37px; }
+  .partner-avatar span { margin-top: 31px; }
+  .roleplay-scene-card { grid-template-columns: 46px minmax(0, 1fr) auto; padding: 13px; }
+  .roleplay-scene-icon { width: 46px; height: 46px; }
+}
+
+.pron-home .alpha-head, .pron-home .pron-focus {
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
+}
+.pron-home .alpha-head { font-size:15px; margin:12px 0; }
+.pron-home > .alpha-head { margin:0; }
+.pron-home .alpha-head span, .pron-focus small, .phonics-note { color:var(--muted); font-size:12px; }
+.pron-home .pronunciation-group { margin-top:10px; }
+.pron-home .pronunciation-group button { font-size:14px; min-height:44px; padding-inline:3px; }
+.pron-home button { cursor:pointer; }
+.pron-focus { text-align:center; margin-bottom:12px; }
+.pron-focus b { font-size:clamp(22px,6vw,30px); line-height:1.5; overflow-wrap:anywhere; }
+.pron-focus span { display:inline-block; font-size:20px; color:var(--accent-2); }
+.pron-focus button,#pronSlow,.phonics-sections button,.alphabet-quiz button,.phonics-grid button {
+  background:var(--panel); border:1px solid var(--line); border-radius:13px;
+  color:var(--text); font-weight:650; padding:6px; min-height:44px;
+}
+#pronSlow { font-size:12px; padding:6px 12px; min-height:34px; }
+.pron-focus button { font-size:24px; min-width:40px; }
+.pron-home .pronunciation-detail { padding:14px; }
+.pron-home .pronunciation-actions button { font-size:14px; min-height:44px; }
+.pron-home .pronunciation-tip { font-size:14px; margin:12px 0; }
+.pron-home .pronunciation-status:empty { display:none; }
+.pron-home .pronunciation-status { font-size:13px; }
+.pron-home .pronunciation-result:empty { display:none; }
+.pron-example { display:block; width:100%; text-align:left; border:none; padding:10px 0 3px; font-size:14px; background:transparent; color:var(--text); }
+.pron-example strong { color:var(--accent-2); }
+.phonics-note { line-height:1.6; font-size:13px; margin:5px 0; }
+.phonics-word { font-size:15px; text-align:center; margin:0; overflow-wrap:anywhere; }
+.phonics-word strong { font-size:18px; }
+#pronAll { margin-top:10px; }
+.alpha-table { display:grid; grid-template-rows:repeat(10,auto); grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-flow:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+.alpha-table button { display:flex; align-items:center; justify-content:space-evenly; padding:4px 1px; min-height:46px; border:0; border-radius:0; color:var(--text); background:var(--bg); }
+.alpha-table b { font-size:20px; color:var(--accent-2); }
+.alpha-table span { font-size:clamp(13px,3.95vw,17px); }
+.alpha-table button[data-letter="24"] span { font-size:clamp(10px,3vw,14px); }
+.alpha-table button[aria-pressed=true],.alpha-table button[aria-pressed=true] b { background:#ffda55; color:#22210e; }
+.phonics-sections, .phonics-grid, .alphabet-quiz { display:grid; gap:7px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.phonics-sections { margin-bottom:10px; }
+.phonics-sections button { font-size:13px; }
+.phonics-grid button { display:grid; text-align:left; gap:4px; padding:11px; }
+.phonics-grid span { font-size:13px; color:var(--muted); font-weight:400; }
+.pron-home button:not([data-letter])[aria-pressed=true], .alphabet-quiz button.hit { border-color:var(--accent-2); color:var(--accent-2); background:var(--panel-2); }
+.alphabet-quiz { grid-template-columns:repeat(5,1fr); }
+.alphabet-quiz button { font-size:18px; }
+.alphabet-quiz button.miss { color:var(--danger); border-color:var(--danger); }
+
+.pron-focus + .phonics-note { margin: 0 0 12px; }
+.pron-home .pronunciation-detail:has(#pronCancel[hidden]) .recording-meter { display:none; }
+
+.coach-trigger, .coach-settings button {border:1px solid var(--line);background:var(--panel-2);color:var(--accent-2);border-radius:18px;font-size:13px;font-weight:650;min-height:36px;padding:6px 13px;cursor:pointer}
+.coach-settings {display:flex;gap:6px;flex-shrink:0}
+.coach-settings button {font-variant-numeric:tabular-nums}
+.coach-trigger {margin:6px 0}
+.pron-home .pronunciation-group button {white-space:nowrap;font-size:clamp(11px,3.4vw,14px)}
+.pair-sound {padding:12px;display:block;background:var(--panel-2);color:var(--text);border-radius:15px;border:1px solid var(--line);margin-top:10px;width:100%;text-align:left}
+.mouth-guide {display:flex;align-items:center;gap:5px;color:inherit;font-size:12px;line-height:1.4}
+.mouth-guide svg {max-width:52%;flex-shrink:0}
+html:has(.coach-sheet[open]) {overflow:hidden}
+.coach-sheet {box-sizing:border-box;position:fixed;inset:auto 0 0;width:min(100%,560px);max-width:100%;max-height:90vh;max-height:90dvh;overflow:auto;border:none;margin:0 auto;padding:19px 20px calc(14px + env(safe-area-inset-bottom));background:#0c0c0f;color:#f5f5f6;border-radius:23px 23px 0 0;box-shadow:0 -12px 50px #0003;overscroll-behavior:contain}
+.coach-sheet::backdrop {background:#000b}
+.coach-sheet button {font:inherit;cursor:pointer;color:inherit;border:none;background:none}
+.coach-sheet button:disabled {opacity:.45}
+.coach-sheet button:focus-visible {outline:2px solid #cbb5ff}
+.coach-top {display:flex;align-items:center;gap:9px}
+.coach-top strong {flex:1;min-width:0;overflow-wrap:anywhere;font-size:25px;line-height:1.25}
+.coach-top .coach-settings button {background:#25252b;border:0;font-size:12px;padding:5px 9px;min-height:32px}
+#coachClose {font-size:25px;color:#ccc;padding:3px}
+#coachSample {display:block;max-width:100%;text-align:left;overflow-wrap:anywhere;font-size:17px;color:#c4c4cb;padding:10px 0}
+#coachSample span {font-size:12px}
+.coach-sheet #pronStatus {font-size:14px;line-height:1.6;color:#dbd9ef}
+.coach-sheet #pronStatus:empty,.coach-sheet:has(.coach-scores) .recording-meter {display:none}
+.coach-sheet .recording-meter {background:#303037;margin:12px 0}
+.coach-sheet .recording-meter span {background:#9de247}
+.coach-scores {display:flex;align-items:flex-end;gap:20px;margin:10px 0 12px}
+.coach-total {display:grid;gap:8px;justify-items:center;color:#aaaab5;font-size:13px;flex:none;padding-bottom:7px}
+.coach-total b {width:69px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--tone) var(--percent),#343438 0)}
+.coach-total b span {display:grid;place-items:center;width:56px;aspect-ratio:1;background:#0c0c0f;color:#fff;font-size:21px;border-radius:50%}
+.coach-bars {display:flex;position:relative;overflow-x:auto;min-width:0;gap:3px;scrollbar-width:thin;padding:2px 0}
+.coach-bars button {flex:0 0 auto;min-width:39px;display:grid;gap:5px;justify-items:center;padding:6px;border-radius:10px;font-size:16px}
+.coach-bars button[aria-pressed=true] {background:#28282e;color:var(--tone)}
+.coach-bars small {color:var(--tone);font-size:11px}
+.coach-bars i {display:flex;align-items:end;width:8px;height:58px;background:#323237;border-radius:8px}
+.coach-bars b {background:var(--tone);width:100%;border-radius:8px}
+#coachFeedback {background:#1c1c22;padding:12px 14px;border-radius:15px;font-size:14px}
+#coachFeedback strong {color:#f3efff}
+#coachFeedback p {margin:6px 0 10px;color:#dedee6;line-height:1.55}
+.coach-pair,.coach-actions {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.coach-pair button {background:#313139;border-radius:10px;padding:9px 3px;font-size:12px;min-height:40px}
+.coach-disclaimer {display:block;color:#a6a6b1;font-size:11px;line-height:1.5;margin:9px 0}
+.coach-actions {border-top:1px solid #29292d;padding-top:14px;margin-top:10px}
+.coach-actions button {display:grid;justify-items:center;gap:7px;color:#d5d4df;font-size:13px}
+.coach-actions b {width:54px;height:54px;display:grid;place-items:center;border-radius:50%;font-size:30px;line-height:1;color:white;background:linear-gradient(145deg,#a99be5,#8b80d3)}
+.coach-actions #coachReplay b {background:linear-gradient(145deg,#de97d3,#bc6fb6);font-size:25px}
+.coach-actions #pronRecord.recording b {background:#e95667;font-size:20px}
+
+.sentence-guide { border-top:1px solid var(--line); margin-top:14px; padding-top:12px; font-size:15px; line-height:1.7; overflow-wrap:anywhere; }
+.sentence-guide summary { font-weight:750; cursor:pointer; }
+.sentence-parts { display:flex; gap:4px; flex-wrap:wrap; margin-top:10px; }
+.sentence-parts span { display:grid; align-content:space-between; padding:5px; font-size:14px; border-radius:10px; background:var(--panel-2); border:1px solid var(--line); max-width:100%; }
+.sentence-parts small { font-size:11px; }
+.sentence-parts .finite { border-color:var(--accent-2); background:color-mix(in srgb,var(--accent-2) 16%,transparent); }
+.sentence-guide p { margin:10px 0 0; color:var(--text); }
+.sentence-compare,.order-tip { border-left:3px solid var(--accent-2); margin:10px 0 0; padding-left:10px; font-size:14px; line-height:1.6; }
+.sentence-compare strong { font-size:15px; }
+.order-tip { margin-bottom:10px; }

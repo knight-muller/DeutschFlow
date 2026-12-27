@@ -1,0 +1,339 @@
+.vorkurs-entry, .vorkurs-link {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--vocab-new, var(--panel));
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.vorkurs-entry .vocabulary-shortcut-icon {
+  background: var(--vocab-new-pill, var(--panel-2));
+  color: var(--vocab-on-pill, var(--accent-2));
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.vorkurs-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  line-height: 1.5;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.vorkurs-link small {
+  display: block;
+  font-size: 12px;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+
+.vorkurs-link b {
+  font-size: 22px;
+}
+
+.vorkurs > *, .vorkurs .vocabulary-shortcut > span {
+  min-width: 0;
+}
+
+.vorkurs .vocabulary-section-title {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.vorkurs > .vocabulary-section-title {
+  margin-bottom: 0;
+}
+
+.vorkurs .vocabulary-section-title h2 {
+  font-size: 17px;
+}
+
+.vorkurs .vocabulary-shortcut small, .vorkurs-entry small {
+  line-height: 1.5;
+  font-size: 12px;
+  white-space: normal;
+}
+
+.vorkurs .vocabulary-shortcut-icon {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.vorkurs [data-vorkurs-group] .vocabulary-shortcut-icon {
+  color: var(--accent);
+  background: var(--vocab-new);
+}
+
+.vorkurs .vocabulary-shortcut b {
+  font-size: 13px;
+  color: var(--accent-2);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.vorkurs .progress-track, #reviewVorkurs {
+  margin: 0 0 12px;
+}
+
+.vorkurs-note, #vorkursCue {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+
+#vorkursCue {
+  margin: 0;
+}
+
+#vorkursCue:not([hidden]) + .situation-transcript {
+  block-size: clamp(165px, calc(100svh - 512px), 360px);
+}
+
+#vorkursCaptionMode {
+  min-height: 44px;
+  padding-inline: 6px;
+  color: var(--accent);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#vorkursCaptionMode option {
+  color: var(--text);
+  background: var(--vocab-hero);
+}
+
+.hide-german .situation-caption:not(.reveal-german) strong {
+  display: none;
+}
+
+.hide-german .situation-translation {
+  font-size: 16px;
+  color: inherit;
+  font-weight: 600;
+}
+
+.vorkurs-sentence {
+  margin: 8px 0;
+  font-weight: 650;
+  font-size: clamp(18px, 5vw, 22px);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.vorkurs-picker {
+  display: flex;
+  gap: 5px;
+}
+
+.vorkurs-grammar-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.vorkurs-grammar-links button {
+  flex: auto;
+  padding: 12px 10px;
+  font-size: 14px;
+}
+
+.hero.study-source {
+  padding: 15px 16px;
+}
+
+.study-source-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.study-source-row h2 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.study-source-row .secondary-btn {
+  min-height: 42px;
+  font-size: 13px;
+  padding: 8px 10px;
+}
+
+.vorkurs-picker button {
+  flex: 1 1 0;
+  min-height: 42px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vorkurs-picker .correct {
+  box-shadow: inset 0 -3px var(--accent-2);
+}
+
+.vorkurs-picker .missed {
+  box-shadow: inset 0 -3px var(--danger);
+}
+
+.vorkurs-picker [aria-current="step"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--vocab-new);
+}
+
+.vorkurs-ending {
+  white-space: nowrap;
+}
+
+.vorkurs-field {
+  width: 10ch;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 4px;
+  margin-block: 3px;
+  vertical-align: baseline;
+  font-size: inherit;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--accent-2);
+  background: var(--vocab-inner);
+  border: 1px solid var(--line);
+  border-bottom: 2px solid var(--accent-2);
+  border-radius: 8px;
+}
+
+.vorkurs-field:focus {
+  outline: 2px solid var(--accent);
+}
+
+.vorkurs-ending input {
+  width: 4.5ch;
+}
+
+.vorkurs-sentence small, .vorkurs-keys small {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.vorkurs-keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.vorkurs-keys .secondary-btn {
+  min-width: 44px;
+  min-height: 42px;
+  padding: 3px 10px;
+  font-size: 17px;
+}
+
+.vorkurs-right {
+  color: var(--accent-2);
+}
+
+.vorkurs-error, #vorkursResult del {
+  color: var(--danger);
+}
+
+:root.light .vorkurs-error, :root.light #vorkursResult del {
+  color: #a33623;
+}
+
+#vorkursResult .vorkurs-sentence span {
+  border-bottom: 2px solid currentColor;
+}
+
+#vorkursResult .vorkurs-sentence .vorkurs-error {
+  color: var(--accent);
+  border-bottom-style: dashed;
+}
+
+#vorkursResult ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  line-height: 1.7;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.vorkurs-explanation, .vorkurs .situation-words p {
+  margin: 12px 0 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--vocab-review);
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.vorkurs-word {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.vorkurs-word .vocabulary-back {
+  padding: 0;
+  font-size: inherit;
+}
+
+@media (max-width: 360px) {
+  .vorkurs .vocabulary-shortcut {
+    gap: 8px;
+  }
+
+  .vorkurs .situation-panel {
+    padding: 12px;
+  }
+
+  .situation-caption-bar:has(#vorkursCaptionMode) h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.grammar-path .outline-stage { margin-top: 8px; }
+.outline-stage > small { color: var(--accent-2); font-weight: 700; }
+.outline-stage h3 { font-size: 18px; line-height: 1.45; margin: 4px 0 12px; }
+.grammar-path .vorkurs-entry { text-align: left; width: 100%; }
+.grammar-path .vorkurs-entry strong { white-space: normal; line-height: 1.45; }
+.outline-exercise .vorkurs-picker { display: grid; grid-template-columns: repeat(auto-fit,minmax(42px,1fr)); }
+.outline-exercise .vocabulary-section-title { display: grid; gap: 6px; }
+.outline-exercise .vorkurs-sentence { overflow-wrap: anywhere; }
+.outline-exercise .vorkurs-field { min-width: 0; max-width: 100%; }
+
+.outline-stage .vocabulary-shortcuts { background: none; padding: 0; border: 0; gap: 10px; }
+.outline-stage > small { display: flex; justify-content: space-between; }
+.outline-stage > small span { color: var(--muted); }
+.grammar-path .vorkurs-entry { background: var(--panel); }
+.outline-exercise .vorkurs-keys { flex-wrap: wrap; }

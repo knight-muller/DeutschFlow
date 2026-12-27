@@ -1,0 +1,425 @@
+.situation-home, .situation-lesson {
+  gap: 16px;
+}
+
+.situation-levels {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.situation-levels button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.situation-levels button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--panel-2);
+}
+
+.route progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin: 14px 0 8px;
+  accent-color: var(--accent);
+}
+.route-row {
+  display: grid;
+  grid-template-columns: 26px auto minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 48px;
+  padding: 7px 0;
+  font-size: 14px;
+  color: inherit;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.route-row b {
+  background: var(--panel);
+  border-radius: 50%;
+  text-align: center;
+  line-height: 26px;
+}
+.route-row span { text-align: right; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.route-row:disabled { color: var(--muted); opacity: 1; cursor: default; }
+.route-row[aria-current], .route-row:disabled b { color: var(--accent); }
+.route .primary-btn { margin-top: 10px; }
+
+.situation-feature {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--vocab-new);
+}
+
+.situation-feature-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.situation-feature h2, .situation-lesson-title h2 {
+  margin: 8px 0 4px;
+  font-size: clamp(23px, 6vw, 30px);
+  line-height: 1.27;
+}
+
+.situation-feature p, .situation-task {
+  margin: 6px 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.situation-steps {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.situation-steps li {
+  flex: 1 1 0;
+  padding: 7px 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--vocab-inner);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.situation-steps li[aria-current="step"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 750;
+}
+
+.situation-primary-actions, .situation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.situation-primary-actions .primary-btn, .situation-actions button {
+  flex: 1 1 auto;
+}
+
+.situation-catalog-count {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.situation-home .vocabulary-shortcut small {
+  white-space: normal;
+  line-height: 1.4;
+}
+
+.situation-lesson-title span {
+  font-size: 13px;
+  color: var(--accent-2);
+}
+
+.situation-panel {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--vocab-hero);
+}
+
+.situation-panel h3 {
+  margin: 0 0 11px;
+  font-size: 18px;
+}
+
+.situation-lesson-listening {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.situation-lesson-listening .situation-lesson-title {
+  grid-area: 1 / 1;
+  overflow-wrap: anywhere;
+}
+
+.situation-lesson-listening #backFromSituation {
+  grid-area: 1 / 2;
+  align-self: start;
+  min-height: 44px;
+}
+
+.situation-lesson-listening .situation-steps, .situation-listen {
+  grid-column: 1 / -1;
+}
+
+.situation-listen {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+}
+
+.situation-caption-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.situation-caption-bar h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+#situationAudioStatus {
+  margin-inline-end: auto;
+  padding-inline: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.situation-caption-bar button {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--vocab-inner);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.situation-caption-bar button[aria-pressed="true"], #situationSpeed[aria-pressed="true"] {
+  background: var(--panel-2);
+  color: var(--accent);
+}
+
+.situation-transcript {
+  position: relative;
+  block-size: clamp(176px, calc(100vh - 465px), 360px);
+  block-size: clamp(176px, calc(100svh - 465px), 360px);
+  padding: 0 5px;
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--vocab-inner);
+}
+
+.situation-transcript::before, .situation-transcript::after {
+  content: '';
+  display: block;
+  block-size: 50%;
+}
+
+.situation-caption {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.situation-caption[aria-current="true"] {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+  color: var(--text);
+}
+
+.situation-caption-speaker {
+  color: var(--accent-2);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.situation-caption strong {
+  font-size: clamp(16px, 4.6vw, 20px);
+  line-height: 1.4;
+}
+
+.situation-translation {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.hide-translation .situation-translation {
+  display: none;
+}
+
+.situation-caption:focus-visible, .situation-transcript:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: -2px;
+}
+
+.situation-transport {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 6px;
+}
+
+.situation-transport button, #goSituationCheck {
+  min-height: 44px;
+  padding: 8px;
+  font-size: 13px;
+}
+
+.situation-transport .primary-btn {
+  color: var(--vocab-on-pill);
+  background: var(--vocab-new-pill);
+}
+
+#situationSpeed {
+  min-inline-size: 56px;
+  font-variant-numeric: tabular-nums;
+}
+
+.situation-hint, .situation-words {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--vocab-inner);
+}
+
+.situation-hint summary, .situation-words summary {
+  cursor: pointer;
+  color: var(--accent-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.situation-word-list {
+  margin-top: 10px;
+}
+
+.situation-questions {
+  display: grid;
+  gap: 16px;
+}
+
+.situation-question {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 8px 0 0;
+  border: 0;
+}
+
+.situation-question legend {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 740;
+}
+
+.situation-explanation, .situation-feedback p, .situation-hint p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#situationResponseForm label, .situation-model > span, .situation-answer > span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#situationResponse {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--vocab-inner);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.situation-status {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.situation-status:empty {
+  display: none;
+}
+
+.situation-feedback strong, .situation-word {
+  overflow-wrap: anywhere;
+}
+
+.situation-model {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--vocab-inner);
+}
+
+.situation-words {
+  margin: 0;
+  background: var(--panel);
+}
+
+.situation-word, .situation-phrase {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.situation-phrase:first-child {
+  margin-top: 9px;
+}
+
+.situation-phrase button {
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 720;
+  text-align: left;
+  cursor: pointer;
+}
+
+.situation-word summary > span, .situation-word p, .situation-phrase span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.situation-phrase span {
+  display: block;
+  margin-top: 4px;
+}
+
+.situation-word p {
+  margin: 4px 0;
+}
