@@ -2,12 +2,24 @@
 
 面向中文使用者的德语学习应用，支持 Android 和桌面浏览器。词库覆盖 A1–C1，内置德语合成语音，可离线学习。
 
+## 下载 [v0.28.0](https://github.com/knight-muller/DeutschFlow/releases/tag/v0.28.0)
+
+| 设备或用途 | 下载 | 使用方法 |
+| --- | --- | --- |
+| 安卓手机 | [下载 APK（调试版）](https://github.com/knight-muller/DeutschFlow/releases/download/v0.28.0/DeutschFlow_v0.28.0_debug.apk) | 适用于 Android 8.0 及以上，使用调试签名，供测试体验。 |
+| 电脑离线学习 | [下载单文件 HTML](https://github.com/knight-muller/DeutschFlow/releases/download/v0.28.0/DeutschFlow_v0.28.0_Desktop.html) | 下载后双击打开，已内嵌音频。 |
+| 网站部署 | [下载 Web 压缩包](https://github.com/knight-muller/DeutschFlow/releases/download/v0.28.0/DeutschFlow_v0.28.0_Web.zip) | 完整解压后打开 `index.html`，或将解压后的文件部署到静态网站。 |
+
+已有安卓用户请先在「我的 → 更新与备份」导出学习进度。公开版的分课词汇进度单独保存。
+
+## 功能
+
 - 分课词汇收录 300 个词条，分为 20 课。每组学习 5 词，在第 2、7、15 天复习。
 - 语法练习包含 28 课、249 个填空，支持错题订正。造句练习提供词块拆解和语序说明。
 - 发音模块支持双声线示范、录音回放和逐音对比。相似度受设备和环境影响，仅供练习参考。
 - 情景对话和模拟足球解说提供听力与跟读练习。
 
-## 快速开始
+## 从源码运行
 
 安装 Python 3 后，在仓库根目录运行以下命令，打开 [本地学习页](http://localhost:8000/)。
 
